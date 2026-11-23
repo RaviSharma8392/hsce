@@ -144,9 +144,30 @@ export function createSeoStructuredData(page) {
   ];
 
   if (page.pageType === "developer") {
-    graph[0].mainEntity = {
-      "@id": `${canonicalUrl}#ravi-sharma`,
-    };
+    const personId = `${canonicalUrl}#ravi-sharma`;
+    graph[0].about = { "@id": personId };
+    graph[0].mainEntity = { "@id": personId };
+    graph.push({
+      "@type": "Person",
+      "@id": personId,
+      name: "Ravi Sharma",
+      jobTitle: "Website Developer",
+      description:
+        "Website developer creating websites and web applications for educational institutions and businesses.",
+      telephone: "+91-83928-56993",
+      email: "ravisharmabhimtal@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bhimtal",
+        addressRegion: "Uttarakhand",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://www.instagram.com/raviiiiii._0/",
+        "https://www.linkedin.com/in/ravi-sharma-13031b312",
+      ],
+      url: canonicalUrl,
+    });
   }
 
   // Breadcrumbs
@@ -172,50 +193,6 @@ export function createSeoStructuredData(page) {
   }
 
   // Course Schema (Only on /course)
-  if (page.pageType === "developer") {
-    const personId = `${canonicalUrl}#ravi-sharma`;
-    graph.push({
-      "@type": "Person",
-      "@id": personId,
-      name: "Ravi Sharma",
-      jobTitle: "Website & eCommerce Developer",
-      description:
-        "Independent website developer credited with the Haryana Shakti College of Education website, with work across education, business, and eCommerce projects.",
-      telephone: "+91-83928-56993",
-      email: "ravisharmabhimtal@gmail.com",
-      homeLocation: {
-        "@type": "Place",
-        name: "Nainital and Bhimtal, Uttarakhand, India",
-      },
-      knowsAbout: [
-        "Website development",
-        "eCommerce website development",
-        "React web applications",
-        "Firebase web applications",
-      ],
-      sameAs: [
-        "https://www.instagram.com/raviiiiii._0/",
-        "https://www.linkedin.com/in/ravi-sharma-13031b312",
-      ],
-      affiliation: {
-        "@id": organizationId,
-      },
-      url: canonicalUrl,
-    });
-    graph.push({
-      "@type": "ProfilePage",
-      "@id": `${canonicalUrl}#profile`,
-      url: canonicalUrl,
-      name: page.title,
-      isPartOf: {
-        "@id": websiteId,
-      },
-      mainEntity: {
-        "@id": personId,
-      },
-    });
-  }
-
   // Course Schema (Only on /course)
   if (page.pageType === "course") {
     graph.push({

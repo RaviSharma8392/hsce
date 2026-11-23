@@ -10,9 +10,9 @@ const principalImage = cloudinaryImageUrl(imageData.principalPortrait, 1400);
 export const seoPages = [
   {
     path: "/",
-    title: `Haryana Shakti College of Education, Kanjhawala, Delhi`,
+    title: `HSCE Kanjhawala | GGSIPU B.Ed. College in Delhi`,
     description:
-      "Official site of Haryana Shakti College of Education (HSCE), Kanjhawala, Delhi. Explore the B.Ed. programme, GGSIPU admissions, NCTE recognition, academics and campus.",
+      "Official portal of Haryana Shakti College of Education (Code 147), Kanjhawala, Delhi. NCTE approved and GGSIPU affiliated 2-year B.Ed. college.",
     image: campusImage,
     imageAlt: "Haryana Shakti College of Education campus",
     breadcrumbs: [],
@@ -154,7 +154,7 @@ export const seoPages = [
   },
   {
     path: "/course",
-    title: `B.Ed. Programme | HSCE Delhi`,
+    title: `B.Ed. Programme & Syllabus | HSCE Kanjhawala Delhi`,
     description:
       "Learn about the two-year Bachelor of Education (B.Ed.) programme at Haryana Shakti College of Education, affiliated with GGSIPU and recognised by NCTE.",
     image: campusImage,
@@ -188,7 +188,7 @@ export const seoPages = [
   },
   {
     path: "/admissions",
-    title: `B.Ed. Admissions | Haryana Shakti College of Education`,
+    title: `B.Ed. Admissions 2026-27 | HSCE Kanjhawala (Code 147)`,
     description:
       "B.Ed. admissions at HSCE, Kanjhawala, Delhi: GGSIPU counselling, eligibility, documents and official college contact information.",
     image: campusImage,
@@ -322,30 +322,13 @@ export const seoPages = [
   },
   {
     path: "/website-developer",
-    title: `Website Developer in Uttarakhand | Ravi Sharma (RSDEV)`,
+    title: "Website Developer in Uttarakhand | Ravi Sharma",
     description:
-      "Ravi Sharma (RSDEV) is a website developer based in Nainital and Bhimtal, Uttarakhand, working on education, business, and eCommerce websites.",
+      "Ravi Sharma builds fast, accessible websites for colleges, schools and businesses. Explore web development services, project experience and contact details.",
     image: campusImage,
-    imageAlt: "Haryana Shakti College of Education official website",
+    imageAlt: "Haryana Shakti College of Education website project",
     breadcrumbs: [{ name: "Website Developer" }],
     pageType: "developer",
-    faqs: [
-      {
-        question: "Who developed the Haryana Shakti College website?",
-        answer:
-          "Ravi Sharma (RSDEV) is credited with designing, developing, and managing the official Haryana Shakti College of Education website.",
-      },
-      {
-        question: "How can I contact Ravi Sharma about a website project?",
-        answer:
-          "Call or WhatsApp +91 83928 56993, email ravisharmabhimtal@gmail.com, or message @raviiiiii._0 on Instagram.",
-      },
-      {
-        question: "What types of websites does Ravi Sharma develop?",
-        answer:
-          "Ravi Sharma develops websites for educational institutions, businesses, and online stores, along with React and Firebase web applications and admin panels.",
-      },
-    ],
   },
   {
     path: "/search",

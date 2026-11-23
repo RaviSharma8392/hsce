@@ -551,7 +551,7 @@ export default function SearchPage() {
                       {
                         title: isHindi ? "बी.एड. 2-वर्षीय डिग्री" : "B.Ed. Regular Degree",
                         desc: isHindi
-                          ? "पात्रता, 100 सीटें एवं 4 सेमेस्टर पाठ्यक्रम"
+                          ? "पात्रता, 50 सीटें एवं 4 सेमेस्टर पाठ्यक्रम"
                           : "Curriculum structure & semester details",
                         url: "/course/bed",
                         icon: GraduationCap,
