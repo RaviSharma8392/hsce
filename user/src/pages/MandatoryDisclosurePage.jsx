@@ -11,14 +11,17 @@ const disclosureSections = [
   },
   {
     id: "B",
-    title: "B. Details of Academic Programmes",
+    title: "B. Details of Academic Programmes :-",
     children: [
       "B(a). Details of Academic Year",
       "B(b). Faculty List",
       "B(c). Timetable",
     ],
   },
-
+  {
+    id: "1",
+    title: "1. Status of Accreditation",
+  },
   {
     id: "2",
     title: "2. Status of Teachers Availability",
@@ -36,7 +39,7 @@ const disclosureSections = [
       "3(b,c,d). Publications of the Faculty audit 2025-27",
       "3(e). Course teaching plan",
       "3(f). No of Courses on LMS",
-      "3(g). Classrooms available with mounted projectors and ICT facilities",
+      "3(g). Classrooms available with mounted projectors and ict facilities",
       "3(h). Teachers using ICT",
     ],
   },
@@ -120,124 +123,6 @@ const disclosureSections = [
   },
 ];
 
-const disclosureSections2024 = [
-  {
-    id: "A",
-    title: "(A) Institute Information",
-  },
-  {
-    id: "B",
-    title: "(B) Details of Academic Programmes",
-  },
-  {
-    id: "1",
-    title: "1. Status of Accreditation",
-    children: ["Point 1. Status of Accreditation (NOC 2024)"],
-  },
-
-  {
-    id: "2",
-    title: "2. Status of Teachers Availability",
-    children: [
-      "2(a). List of Students (session 2024 - 2026)",
-      "2(a). List of Students (session 2023-2025)",
-      "2(b). No of Regular Teachers and Teachers Ratio",
-    ],
-  },
-  {
-    id: "3",
-    title: "3. Quality of Teachers and Teaching",
-    children: [
-      "3(a). No of Teachers with Ph.D",
-      "3(b.) (c.) (d.) Publications",
-      "3(e). Course teaching plan with details of number of lectures on each unit of curriculum in the assessment year",
-      "3(f). No of Courses on LMS",
-      "3(g). Classrooms available with mounted projectors and ICT facilities",
-      "3(h). Percentage of Teachers using ICT",
-    ],
-  },
-  {
-    id: "4",
-    title: "4. Institutional Support for Faculty Development",
-    children: [
-      "4(a). Documentary evidence of Awards",
-      "4(b). Documentary evidence of mechanisms",
-      "4(c). Documentary evidence of Grant of Funds",
-      "4(d). Individual computing facilities with internet",
-    ],
-  },
-  {
-    id: "5",
-    title: "5. Framework for Students’ Grievance Redressal Mechanism",
-    children: ["5(a)"],
-  },
-  {
-    id: "6",
-    title: "6. Institutional Support",
-    children: [
-      "6. Centre Acceptance December 2025",
-      "6. Institutional Support for University Examinations",
-      "6. Institutional Support for University Examinations (1)",
-      "6) Institutional Support Evidence",
-      "6. Evidence",
-    ],
-  },
-  {
-    id: "7",
-    title: "7. Status of Library",
-    children: [
-      "7. Status of Library Photographs",
-      "7. Status of Library (Library Bills)",
-      "Delnet Certificate",
-    ],
-  },
-  {
-    id: "8",
-    title: "8. Status of Labs",
-    children: [
-      "8) Photos of Labs",
-      "8. Broadband and electricity bill",
-      "8. Stock Register",
-    ],
-  },
-  {
-    id: "9",
-    title:
-      "9. Co-Curricular Activities Conducted by the Institution (Assessment Year)",
-    children: ["9) CCA Evidence", "9(e). SLCHE Value Added Courses Report"],
-  },
-  {
-    id: "10",
-    title: "10. Publications of the Institutions",
-    children: [
-      "10(b). Newsletter Latest SLCHE Chronicle 2023 - 24",
-      "10(b). SLCHE Annual Magazine Reflections",
-      "10(b). Publication of Magazine",
-    ],
-  },
-  {
-    id: "11",
-    title: "11. Students’ Personality Development Activities",
-    children: [
-      "11(a) Activities",
-      "11(b)",
-      "11(c) Sports bill",
-      "11(c). Sports facilities in the Institutions",
-    ],
-  },
-  {
-    id: "12",
-    title: "12. Placement",
-    children: ["12. Placement Cell", "12. Placement List"],
-  },
-  { id: "13", title: "13. General parameters about the institution" },
-  {
-    id: "14",
-    title: "14. Feedback",
-    children: ["14(a) and (b)", "14(a) and (b) (1)"],
-  },
-];
-
 const sessions = ["2025-2026", "2024-2025"];
 
 export default function MandatoryDisclosurePage() {
@@ -246,12 +131,17 @@ export default function MandatoryDisclosurePage() {
 
   const [selectedSession, setSelectedSession] = useState(sessions[0]);
   const session = selectedSession;
-  const activeSections =
-    session === "2025-2026" ? disclosureSections : disclosureSections2024;
+  const activeSections = disclosureSections;
+
   const getDocumentUrl = (title) => {
     const normalized = String(title || "").toLowerCase();
     if (normalized.includes("hsce college brochure")) {
       return `/documents/mandatory-disclosure/${session}/A-institute-information/hsce-college-brochure.pdf`;
+    }
+    if (normalized.includes("status of accreditation")) {
+      const pdfName =
+        session === "2024-2025" ? "noc-2024.pdf" : "nrcapp-81.pdf";
+      return `/documents/mandatory-disclosure/${session}/1-status-of-accreditation/${pdfName}`;
     }
     if (normalized.includes("nrcapp")) {
       return `/documents/mandatory-disclosure/${session}/1-status-of-accreditation/nrcapp-81.pdf`;
@@ -264,6 +154,7 @@ export default function MandatoryDisclosurePage() {
     }
     return "";
   };
+
   const totalTitles = activeSections.reduce(
     (count, section) => count + 1 + (section.children?.length || 0),
     0,
