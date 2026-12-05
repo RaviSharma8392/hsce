@@ -36,7 +36,11 @@ const disclosureSections = [
     title: "3. Quality of teachers and training",
     children: [
       "3(a). No. of teachers with Ph.D 2026",
-      "3(b,c,d). Publications of the Faculty audit 2025-27",
+      "3(b). Publications of the Faculty audit 2025-27 - Paper (August 2026)",
+      "3(b). Publications of the Faculty audit 2025-27 - Certificate (August 2026)",
+      "3(c). Publications of the Faculty audit 2025-27 - Paper (September 2026)",
+      "3(c). Publications of the Faculty audit 2025-27 - Certificate (September 2026)",
+      "3(d). Publications of the Faculty audit 2025-27",
       "3(e). Course teaching plan",
       "3(f). No of Courses on LMS",
       "3(g). Classrooms available with mounted projectors and ict facilities",
@@ -84,6 +88,12 @@ const disclosureSections = [
       "9(c). Faculty Development Programme 10-14 Nov 2025",
       "9(d). Workshop",
       "9(e). Value Added Courses",
+      "9(f). Reports of Guest Lecture (09-10-25)",
+      "9(f). Reports of Guest Lecture (09-10-25) - Extension",
+      "9(f). Reports of Guest Lecture (12-03-26)",
+      "9(f). Reports of Guest Lecture (12-03-26) - Extension",
+      "9(f). Reports of Guest Lecture (08-04-26)",
+      "9(f). Reports of Guest Lecture (08-04-26) - Extension",
     ],
   },
   {
@@ -180,6 +190,50 @@ export default function MandatoryDisclosurePage() {
       return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/teachers-with-phd-2026.pdf";
     }
     if (
+      normalized.includes("3(b)") &&
+      normalized.includes("publications of the faculty") &&
+      normalized.includes("certificate") &&
+      normalized.includes("august 2026")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/publications-faculty-certificate-august-2026.pdf";
+    }
+    if (
+      normalized.includes("3(c)") &&
+      normalized.includes("publications of the faculty") &&
+      normalized.includes("certificate") &&
+      normalized.includes("september 2026")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/publications-faculty-certificate-september-2026.pdf";
+    }
+    if (
+      normalized.includes("3(d)") &&
+      normalized.includes("publications of the faculty")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/publications-faculty-2025-2026.pdf";
+    }
+    if (
+      normalized.includes("3(c)") &&
+      normalized.includes("publications of the faculty") &&
+      normalized.includes("paper") &&
+      normalized.includes("september 2026")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/publications-faculty-paper-september-2026.pdf";
+    }
+    if (
+      normalized.includes("3(g)") &&
+      normalized.includes("classrooms available with mounted projectors and ict facilities")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/classrooms-with-mounted-projectors-ict.pdf";
+    }
+    if (
+      normalized.includes("3(b)") &&
+      normalized.includes("publications of the faculty") &&
+      normalized.includes("paper") &&
+      normalized.includes("august 2026")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/publications-faculty-paper-august-2026.pdf";
+    }
+    if (
       normalized.includes("3(e)") &&
       normalized.includes("course teaching plan")
     ) {
@@ -196,6 +250,63 @@ export default function MandatoryDisclosurePage() {
       normalized.includes("documentary evidence of grant of funds")
     ) {
       return "/documents/mandatory-disclosure/4-institutional-support-for-faculty-development/documentary-evidence-of-grant-of-funds.pdf";
+    }
+    if (
+      normalized.includes("9(f)") &&
+      normalized.includes("reports of guest lecture") &&
+      normalized.includes("12-03-26") &&
+      normalized.includes("extension")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-image-2026-03-12.pdf";
+    }
+    if (
+      normalized.includes("9(f)") &&
+      normalized.includes("reports of guest lecture") &&
+      normalized.includes("09-10-25") &&
+      normalized.includes("extension")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-report-2025-10-09.pdf";
+    }
+    if (
+      normalized.includes("9(f)") &&
+      normalized.includes("reports of guest lecture") &&
+      normalized.includes("09-10-25")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-report-2025-10-09.docx";
+    }
+    if (
+      normalized.includes("9(f)") &&
+      normalized.includes("reports of guest lecture") &&
+      normalized.includes("12-03-26")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-report-2026-03-12.docx";
+    }
+    if (
+      normalized.includes("9(f)") &&
+      normalized.includes("reports of guest lecture") &&
+      normalized.includes("08-04-26") &&
+      normalized.includes("extension")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-image-2026-04-08.pdf";
+    }
+    if (
+      normalized.includes("9(f)") &&
+      normalized.includes("reports of guest lecture") &&
+      normalized.includes("08-04-26")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-report-2026-04-08.docx";
+    }
+    if (
+      normalized.includes("7(a)") &&
+      normalized.includes("status of library")
+    ) {
+      return "/documents/mandatory-disclosure/7-status-of-library/library-document.pdf";
+    }
+    if (
+      normalized.includes("8(a)") &&
+      normalized.includes("status of labs")
+    ) {
+      return "/documents/mandatory-disclosure/8-status-of-labs/status-of-labs-8a-b.pdf";
     }
     if (
       normalized.includes("11(a)") &&
