@@ -197,6 +197,18 @@ export default function MandatoryDisclosurePage() {
     ) {
       return "/documents/mandatory-disclosure/4-institutional-support-for-faculty-development/documentary-evidence-of-grant-of-funds.pdf";
     }
+    if (
+      normalized.includes("11(a)") &&
+      normalized.includes("activities")
+    ) {
+      return "/documents/mandatory-disclosure/11-students-personality-development-activities/competition-prize-distribution.pdf";
+    }
+    if (
+      normalized.includes("11(c)") &&
+      normalized.includes("sports facilities")
+    ) {
+      return "/documents/mandatory-disclosure/11-students-personality-development-activities/sports-facilities.pdf";
+    }
     if (normalized.includes("institute information")) {
       return `/documents/mandatory-disclosure/${session}/A-institute-information/hsce-college-brochure.pdf`;
     }
