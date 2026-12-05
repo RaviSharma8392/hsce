@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 import { CollegiatePageLayout } from "../components/common/CollegiatePageLayout";
-import { getCampusLifeSidebarConfig } from "../data/navigationConfig";
 import { galleryItems as codeFileGallery } from "../data/galleryData";
 import { cloudinaryImageUrl } from "../data/imagesData";
 import { subscribeToPublishedGallery } from "../services/galleryService";
@@ -30,7 +29,6 @@ function formatDate(dateStr) {
 
 export default function GalleryPage() {
   const { isHindi } = useLanguage();
-  const sidebarConfig = getCampusLifeSidebarConfig(isHindi);
 
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [backendImages, setBackendImages] = useState([]);
@@ -171,9 +169,7 @@ export default function GalleryPage() {
           { label: isHindi ? "गैलरी" : "Gallery", href: "/gallery" },
           { label: isHindi ? "गैलरी" : "Gallery" },
         ]}
-        sidebarTitle={sidebarConfig.title}
-        sidebarItems={sidebarConfig.items}
-        quickActions={sidebarConfig.quickActions}>
+        showSidebar={false}>
         <div className="space-y-6">
           {/* Category Filter Pills Card */}
           <div className="rounded-md border border-gray-200/90 bg-white p-5 shadow-xs">
@@ -191,7 +187,7 @@ export default function GalleryPage() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="flex flex-wrap items-center gap-2 pb-1">
               {categories.map((category) => {
                 const active = selectedCategory === category;
                 const categoryLabel =
@@ -220,7 +216,7 @@ export default function GalleryPage() {
           {/* Photo Gallery Grid */}
           <div className="rounded-md border border-gray-200/90 bg-white p-6 sm:p-7 shadow-xs">
             {displayedImages.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {displayedImages.map((item, index) => (
                   <button
                     key={item.id ?? `${item.image}_${index}`}

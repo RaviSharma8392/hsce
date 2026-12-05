@@ -9,7 +9,7 @@ import { CollegiateSidebarNav } from "./CollegiateSidebarNav";
  * Reusable institutional layout matching the user's reference designs:
  * 1. Subtle collegiate doodle watermark background texture across the entire page
  * 2. Solid Royal Navy Blue header banner with breadcrumbs
- * 3. Left sidebar navigation widget (#2E3A8C header, stacked items, active state, Image 1 blue/yellow boxes)
+ * 3. Optional left sidebar navigation widget (#2E3A8C header, stacked items, active state, Image 1 blue/yellow boxes)
  * 4. Main content section with matching institutional card styles
  */
 export function CollegiatePageLayout({
@@ -20,6 +20,7 @@ export function CollegiatePageLayout({
   sidebarItems = [],
   quickActions = [],
   showStatutoryCard = true,
+  showSidebar = true,
   statutoryInfo,
   children,
   className = "",
@@ -39,22 +40,25 @@ export function CollegiatePageLayout({
       {/* 2. Main Page Grid with Left Sidebar & Right Content */}
       <div className="relative z-10 py-6 sm:py-10 lg:py-14">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Left Sidebar Navigation */}
-            <div className="lg:col-span-4 xl:col-span-3">
-              <div className="sticky top-24">
-                <CollegiateSidebarNav
-                  title={sidebarTitle}
-                  items={sidebarItems}
-                  quickActions={quickActions}
-                  showStatutoryCard={showStatutoryCard}
-                  statutoryInfo={statutoryInfo}
-                />
+          <div className={`grid grid-cols-1 ${showSidebar ? "lg:grid-cols-12" : ""} gap-6 lg:gap-8 items-start`}>
+            {showSidebar && (
+              <div className="lg:col-span-4 xl:col-span-3">
+                <div className="sticky top-24">
+                  <CollegiateSidebarNav
+                    title={sidebarTitle}
+                    items={sidebarItems}
+                    quickActions={quickActions}
+                    showStatutoryCard={showStatutoryCard}
+                    statutoryInfo={statutoryInfo}
+                  />
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Right Main Content Area */}
-            <main className={`lg:col-span-8 xl:col-span-9 min-w-0 ${mainClassName}`}>
+            <main
+              className={`${showSidebar ? "lg:col-span-8 xl:col-span-9" : "col-span-1"} min-w-0 ${mainClassName}`}
+            >
               {children}
             </main>
           </div>

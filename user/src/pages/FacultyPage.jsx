@@ -27,10 +27,6 @@ const labels = {
     title: "Faculty & Staff",
     subtitle:
       "Meet our dedicated educators, pedagogy mentors, and administrative professionals.",
-    sidebarTitle: "Faculty & Staff",
-    all: "All Faculty & Staff",
-    teaching: "Teaching Faculty",
-    administration: "Administration",
     educationDept: "Education (Teacher Training)",
     name: "Name",
     designation: "Designation",
@@ -46,15 +42,19 @@ const labels = {
     photo: "Photo",
     nameAndPost: "Name and Post",
     occupation: "Occupation",
+    serialNumber: "S. No.",
+    personalDetails: "Name, Father/Husband Name & Date of Birth",
+    netPhdUniversity: "NET / Ph.D. / University",
+    experienceAndJoining: "Teaching Experience / Current Assignment",
+    fatherOrHusband: "Father/Husband",
+    dateOfBirth: "Date of birth",
+    qualificationsLabel: "Qualifications",
+    currentAssignment: "Joined current assignment",
   },
   hi: {
     title: "संकाय एवं कर्मचारी",
     subtitle:
       "हमारे समर्पित प्राध्यापकों, शिक्षाविदों और प्रशासनिक अधिकारियों का परिचय।",
-    sidebarTitle: "संकाय एवं कर्मचारी",
-    all: "सभी संकाय एवं कर्मचारी",
-    teaching: "शिक्षण संकाय",
-    administration: "प्रशासनिक कर्मचारी (Administration)",
     educationDept: "शिक्षक शिक्षा विभाग (Education)",
     name: "नाम (Name)",
     designation: "पदनाम (Designation)",
@@ -70,6 +70,14 @@ const labels = {
     photo: "फोटो (Photo)",
     nameAndPost: "नाम एवं पद (Name and Post)",
     occupation: "पदभार एवं संस्थान (Occupation)",
+    serialNumber: "क्रम संख्या",
+    personalDetails: "नाम, पिता/पति का नाम एवं जन्म तिथि",
+    netPhdUniversity: "NET / Ph.D. / विश्वविद्यालय",
+    experienceAndJoining: "शिक्षण अनुभव / वर्तमान नियुक्ति",
+    fatherOrHusband: "पिता/पति",
+    dateOfBirth: "जन्म तिथि",
+    qualificationsLabel: "योग्यताएं",
+    currentAssignment: "वर्तमान नियुक्ति में शामिल",
   },
 };
 
@@ -78,16 +86,19 @@ function isNonTeaching(member) {
     /administration/i.test(member.department || "");
 }
 
-function getDepartment(member) {
-  return member.department || member.subject || "Education";
-}
-
 function getCategory(member) {
   return member.category || member.designation || "Faculty";
 }
 
 function getQualifications(member) {
   return member.qualifications || member.qualification || "";
+}
+
+function displayField(value) {
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return "—";
+  }
+  return value;
 }
 
 function getPhoto(member) {
@@ -157,13 +168,34 @@ function FacultyTableRow({ member, text }) {
 
   const post = member.post || member.designation || member.category || "Faculty";
   const qualifications = getQualifications(member);
-  const dept = getDepartment(member);
+  const netPhdDetails = member.netPhdUniversity || qualifications;
 
   return (
     <tr className="border-b border-gray-200/80 transition-colors hover:bg-slate-50/70">
-      {/* Column 1: Photo (Matching Image 1) */}
-      <td className="py-5 px-4 sm:px-6 align-top border-r border-gray-200/80 w-[24%] sm:w-[22%]">
-        <div className="h-32 w-24 sm:h-36 sm:w-28 overflow-hidden rounded-xs border border-gray-300 bg-white p-1 shadow-2xs">
+      <td className="border-r border-gray-200/80 px-3 py-4 align-top text-center">
+        {displayField(member.serialNo)}
+      </td>
+      <td className="break-words border-r border-gray-200/80 px-2 py-4 align-top">
+        <h4 className="font-bold leading-snug text-[#1E242C]">{member.name}</h4>
+        <p className="mt-2 text-xs text-slate-600">
+          <span className="font-semibold">{text.fatherOrHusband}: </span>
+          {displayField(member.fatherOrHusbandName)}
+        </p>
+        <p className="mt-1 text-xs text-slate-600">
+          <span className="font-semibold">{text.dateOfBirth}: </span>
+          {displayField(member.dateOfBirth)}
+        </p>
+        {member.email && (
+          <a
+            href={`mailto:${member.email}`}
+            className="mt-2 block break-all text-xs text-[#2E3A8C] hover:underline"
+          >
+            {member.email}
+          </a>
+        )}
+      </td>
+      <td className="border-r border-gray-200/80 px-3 py-4 align-top">
+        <div className="h-28 w-20 overflow-hidden rounded border border-gray-300 bg-white p-1">
           {photo && !isImageFailed ? (
             <img
               src={cloudinaryImageUrl(photo, 400)}
@@ -184,83 +216,36 @@ function FacultyTableRow({ member, text }) {
           )}
         </div>
       </td>
-
-      {/* Column 2: Name and Post (Matching Image 1) */}
-      <td className="py-5 px-4 sm:px-6 align-top border-r border-gray-200/80 w-[38%] sm:w-[38%]">
-        <h4 className="font-sans text-base sm:text-lg font-bold text-[#1E242C] leading-snug">
-          {member.name}
-        </h4>
-        <p className="mt-1 text-sm text-slate-700 font-normal">
-          {post}
-        </p>
-        {member.subject && member.subject !== post && (
-          <p className="mt-1.5 text-xs text-slate-500 font-normal">
-            <span className="font-semibold text-slate-600">{text.subject}: </span>
-            {member.subject}
-          </p>
-        )}
-        {dept && dept !== "Education" && (
-          <p className="mt-1 text-xs text-slate-500 font-normal">
-            <span className="font-semibold text-slate-600">Department: </span>
-            {dept}
-          </p>
-        )}
-        {member.experience && (
-          <p className="mt-1 text-xs text-amber-800 font-medium">
-            <span>⭐ Experience: </span>
-            {member.experience}
+      <td className="break-words border-r border-gray-200/80 px-2 py-4 align-top">
+        {post}
+      </td>
+      <td className="break-words border-r border-gray-200/80 px-2 py-4 align-top">
+        <p className="whitespace-pre-line">{displayField(netPhdDetails)}</p>
+        {member.netPhdUniversity && qualifications && (
+          <p className="mt-2 flex items-start gap-1.5 text-xs text-slate-600">
+            <GraduationCap size={14} className="mt-0.5 shrink-0 text-[#2E3A8C]" />
+            <span>{qualifications}</span>
           </p>
         )}
       </td>
-
-      {/* Column 3: Occupation (Matching Image 1) */}
-      <td className="py-5 px-4 sm:px-6 align-top w-[38%] sm:w-[40%] text-sm text-slate-700">
-        {member.occupation ? (
-          <p className="font-normal text-slate-800 whitespace-pre-line leading-relaxed">
-            {member.occupation}
-          </p>
-        ) : (
-          <div className="space-y-0.5 leading-relaxed font-normal text-slate-800">
-            <p>{post},</p>
-            <p>
-              {dept && dept !== "Education" ? `${dept}, ` : ""}Haryana Shakti College of Education,
-            </p>
-            <p>Kanjhawala, Delhi</p>
-          </div>
-        )}
-
-        {qualifications && (
-          <p className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-600">
-            <GraduationCap size={14} className="shrink-0 text-[#2E3A8C]" />
-            <span className="font-medium">{qualifications}</span>
+      <td className="break-words border-r border-gray-200/80 px-2 py-4 align-top">
+        {displayField(member.subject)}
+      </td>
+      <td className="break-words px-2 py-4 align-top">
+        <p>{displayField(member.experience)}</p>
+        {member.currentAssignmentDate && (
+          <p className="mt-2 text-xs text-slate-600">
+            <span className="font-semibold">{text.currentAssignment}: </span>
+            {member.currentAssignmentDate}
           </p>
         )}
-
-        <div className="mt-2.5 flex flex-wrap items-center gap-3">
-          {member.email && (
-            <a
-              href={`mailto:${member.email}`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-[#2E3A8C] transition-colors break-all">
-              <Mail size={13} className="shrink-0 text-[#2E3A8C]" />
-              <span>{member.email}</span>
-            </a>
-          )}
-          {(member.phone || member.mobile) && (
-            <a
-              href={`tel:${member.phone || member.mobile}`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:underline">
-              <span>📞</span>
-              <span>{member.phone || member.mobile}</span>
-            </a>
-          )}
-        </div>
       </td>
     </tr>
   );
 }
 
 /* ============================================================== */
-/* TEACHING FACULTY CARD (Mobile View: sm:hidden)                 */
+/* TEACHING FACULTY CARD (Compact and mobile layouts)              */
 /* ============================================================== */
 function FacultyMobileCard({ member, text }) {
   const [failedPhoto, setFailedPhoto] = useState("");
@@ -269,7 +254,14 @@ function FacultyMobileCard({ member, text }) {
 
   const post = member.post || member.designation || member.category || "Faculty";
   const qualifications = getQualifications(member);
-  const dept = getDepartment(member);
+  const particulars = [
+    [text.fatherOrHusband, member.fatherOrHusbandName],
+    [text.dateOfBirth, member.dateOfBirth],
+    [text.netPhdUniversity, member.netPhdUniversity || qualifications],
+    [text.subject, member.subject],
+    [text.experienceAndJoining, member.experience],
+    [text.currentAssignment, member.currentAssignmentDate],
+  ];
 
   return (
     <div className="rounded-lg border border-gray-200/90 bg-white p-4 shadow-xs space-y-3">
@@ -301,32 +293,11 @@ function FacultyMobileCard({ member, text }) {
           <p className="mt-0.5 text-xs font-semibold text-[#2E3A8C]">
             {post}
           </p>
-          {member.subject && member.subject !== post && (
-            <p className="mt-1 text-xs text-slate-600">
-              <span className="font-medium text-slate-500">{text.subject}: </span>
-              {member.subject}
-            </p>
-          )}
-          {dept && dept !== "Education" && (
-            <p className="mt-0.5 text-xs text-slate-500">
-              <span className="font-medium">Dept: </span>
-              {dept}
-            </p>
-          )}
-          {member.experience && (
-            <p className="mt-1 text-[11px] text-amber-800 font-medium">
-              ⭐ {member.experience}
-            </p>
-          )}
+          <p className="mt-1 text-xs text-slate-500">
+            {text.serialNumber}: {displayField(member.serialNo)}
+          </p>
         </div>
       </div>
-
-      {qualifications && (
-        <div className="flex items-center gap-1.5 text-xs text-slate-700 bg-slate-50 rounded px-2.5 py-1.5 border border-slate-100">
-          <GraduationCap size={14} className="shrink-0 text-[#2E3A8C]" />
-          <span className="font-medium line-clamp-2">{qualifications}</span>
-        </div>
-      )}
 
       {member.occupation && (
         <p className="text-xs text-slate-600 font-normal leading-relaxed">
@@ -334,7 +305,25 @@ function FacultyMobileCard({ member, text }) {
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-gray-100 text-xs">
+      <dl className="grid grid-cols-1 gap-2 border-t border-gray-100 pt-3 text-xs sm:grid-cols-2">
+        {particulars.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <dt className="font-semibold text-slate-500">{label}</dt>
+            <dd className="mt-0.5 whitespace-pre-line text-slate-800">
+              {displayField(value)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {qualifications && (
+        <div className="flex items-start gap-1.5 rounded border border-slate-100 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
+          <GraduationCap size={14} className="mt-0.5 shrink-0 text-[#2E3A8C]" />
+          <span className="font-medium">{qualifications}</span>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
         {member.email && (
           <a
             href={`mailto:${member.email}`}
@@ -372,8 +361,8 @@ function TeachingFacultyTable({ staffList, text }) {
 
   return (
     <div className="overflow-hidden rounded-md border border-gray-200/90 bg-white shadow-xs">
-      {/* Mobile Card List (sm:hidden) */}
-      <div className="sm:hidden p-3.5 space-y-3 bg-slate-50/50">
+      {/* Compact cards avoid horizontal scrolling below desktop width. */}
+      <div className="p-3.5 space-y-3 bg-slate-50/50 xl:hidden">
         {paginatedList.map((member) => (
           <FacultyMobileCard
             key={member.id || member.name}
@@ -383,20 +372,27 @@ function TeachingFacultyTable({ staffList, text }) {
         ))}
       </div>
 
-      {/* Desktop Table (hidden sm:block) */}
-      <div className="hidden sm:block overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm font-sans min-w-[580px]">
+      {/* Full particulars table; Aadhaar numbers are intentionally not published. */}
+      <div className="hidden xl:block">
+        <table className="w-full table-fixed border-collapse text-left text-xs font-sans">
           <thead>
             <tr className="bg-[#1F242C] text-white">
-              <th className="py-3.5 px-4 sm:px-6 font-bold text-sm tracking-wide border-r border-[#333a44] w-[24%] sm:w-[22%]">
-                {text.photo}
-              </th>
-              <th className="py-3.5 px-4 sm:px-6 font-bold text-sm tracking-wide border-r border-[#333a44] w-[38%] sm:w-[38%]">
-                {text.nameAndPost}
-              </th>
-              <th className="py-3.5 px-4 sm:px-6 font-bold text-sm tracking-wide w-[38%] sm:w-[40%]">
-                {text.occupation}
-              </th>
+              {[
+                { label: text.serialNumber, width: "w-[5%]" },
+                { label: text.personalDetails, width: "w-[20%]" },
+                { label: text.photo, width: "w-[10%]" },
+                { label: text.designation, width: "w-[13%]" },
+                { label: text.netPhdUniversity, width: "w-[21%]" },
+                { label: text.subject, width: "w-[15%]" },
+                { label: text.experienceAndJoining, width: "w-[16%]" },
+              ].map((heading) => (
+                <th
+                  key={heading.label}
+                  className={`${heading.width} break-words border-r border-[#333a44] px-2 py-3.5 align-top text-[11px] font-bold tracking-wide last:border-r-0`}
+                >
+                  {heading.label}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200/80 bg-white">
@@ -650,7 +646,7 @@ function AdministrationTable({ staffList, text, isHindi }) {
 export default function FacultyPage() {
   const { isHindi } = useLanguage();
   const text = isHindi ? labels.hi : labels.en;
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const tabParam = searchParams.get("tab");
   const initialView =
@@ -668,13 +664,6 @@ export default function FacultyPage() {
     else if (tabParam === "admin") setCurrentView("admin");
     else if (tabParam === "all" || !tabParam) setCurrentView("all");
   }, [tabParam]);
-
-  const handleViewChange = (viewId) => {
-    setCurrentView(viewId);
-    setActiveCategory("");
-    setSearchParams({ tab: viewId });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   useEffect(() => {
     if (!firebaseReady) {
@@ -763,25 +752,6 @@ export default function FacultyPage() {
     );
   }, [teachingStaff]);
 
-  // Sidebar navigation items
-  const sidebarNavItems = [
-    {
-      id: "all",
-      label: text.all,
-      count: faculty.length,
-    },
-    {
-      id: "teaching",
-      label: text.teaching,
-      count: teachingStaff.length,
-    },
-    {
-      id: "admin",
-      label: text.administration,
-      count: adminStaff.length,
-    },
-  ];
-
   return (
     <>
       <PageHeaderBanner
@@ -795,119 +765,8 @@ export default function FacultyPage() {
 
       <main className="bg-[#F4F6FA] py-8 sm:py-12 font-sans border-b border-gray-200/90">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* ============================================================== */}
-            {/* SIDEBAR NAVIGATION WIDGET (Desktop View: hidden on mobile)     */}
-            {/* ============================================================== */}
-            <aside className="hidden lg:block lg:col-span-4 space-y-6">
-              <div className="overflow-hidden rounded-md border border-gray-200/90 bg-white shadow-md">
-                {/* Solid Royal Blue Header (Image 3) */}
-                <div className="bg-[#2E3A8C] px-5 py-4">
-                  <h3 className="font-serif text-lg font-bold text-white tracking-wide">
-                    {text.sidebarTitle}
-                  </h3>
-                </div>
-
-                {/* Navigation Links Stack */}
-                <nav
-                  aria-label="Faculty Directory"
-                  className="divide-y divide-gray-100">
-                  {sidebarNavItems.map((item) => {
-                    const isActive = currentView === item.id;
-
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleViewChange(item.id)}
-                        className={`flex w-full items-center justify-between px-5 py-3.5 text-left text-sm font-medium transition-colors cursor-pointer ${
-                          isActive
-                            ? "bg-slate-50 text-[#2E3A8C] font-bold border-l-4 border-l-[#2E3A8C] pl-4"
-                            : "text-slate-700 hover:bg-slate-50 hover:text-[#2E3A8C]"
-                        }`}>
-                        <span>{item.label}</span>
-                        <span
-                          className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                            isActive
-                              ? "bg-[#2E3A8C] text-white"
-                              : "bg-slate-100 text-slate-600"
-                          }`}>
-                          {item.count}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </nav>
-              </div>
-
-              {/* Institutional Statutory Trust Widget */}
-              <div className="rounded-md border border-gray-200/90 bg-white p-5 shadow-xs">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="h-0.5 w-5 bg-[#FBDD23]" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#2E3A8C]">
-                    {isHindi ? "वैधानिक मान्यता" : "Statutory Standard"}
-                  </span>
-                </div>
-
-                <h4 className="font-serif text-base font-bold text-slate-900 leading-snug">
-                  NCTE Approved & GGSIPU Affiliated
-                </h4>
-
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 font-normal">
-                  {isHindi
-                    ? "हरियाणा शक्ति कॉलेज ऑफ एजुकेशन में सभी शिक्षक एवं प्राध्यापक एनसीटीई एवं जीजीएसआईपीयू मानकों के अनुरूप विधिवत अनुमोदित हैं।"
-                    : "All faculty appointments adhere strictly to qualifications and standards prescribed by NCTE and Guru Gobind Singh Indraprastha University."}
-                </p>
-
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#2E3A8C]">
-                  <span>Code: 147</span>
-                  <span>50 B.Ed. Seats</span>
-                </div>
-              </div>
-            </aside>
-
-            {/* ============================================================== */}
-            {/* MAIN CONTENT AREA: Faculty Cards & Admin Table                 */}
-            {/* ============================================================== */}
-            <section className="lg:col-span-8 space-y-6 sm:space-y-8">
-              {/* Mobile Faculty Navigation Card (Matching Reference Image) */}
-              <div className="lg:hidden overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-md">
-                <div className="bg-[#2E3A8C] px-5 py-4">
-                  <h3 className="font-serif text-lg font-bold text-white tracking-wide">
-                    {text.sidebarTitle}
-                  </h3>
-                </div>
-
-                <nav
-                  aria-label="Faculty Directory"
-                  className="divide-y divide-gray-100 font-sans">
-                  {sidebarNavItems.map((item) => {
-                    const isActive = currentView === item.id;
-
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleViewChange(item.id)}
-                        className={`group flex w-full items-center justify-between px-5 py-3.5 text-left text-sm font-medium transition-colors cursor-pointer ${
-                          isActive
-                            ? "bg-slate-50 text-[#2E3A8C] font-bold border-l-4 border-l-[#2E3A8C] pl-4"
-                            : "text-slate-700 hover:bg-slate-50 hover:text-[#2E3A8C]"
-                        }`}>
-                        <span>{item.label}</span>
-                        <span
-                          className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                            isActive
-                              ? "bg-[#2E3A8C] text-white"
-                              : "bg-slate-100 text-slate-600"
-                          }`}>
-                          {item.count}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </nav>
-              </div>
+          <div className="space-y-8">
+            <section className="space-y-6 sm:space-y-8">
               {/* Filter and Search Bar */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-md border border-gray-200/90 bg-white p-4 shadow-xs">
                 {/* Search input */}
@@ -997,31 +856,31 @@ export default function FacultyPage() {
                 </>
               )}
 
-              {/* Institutional Statutory Trust Widget on Mobile (lg:hidden) */}
-              <div className="lg:hidden rounded-md border border-gray-200/90 bg-white p-5 shadow-xs">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="h-0.5 w-5 bg-[#FBDD23]" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#2E3A8C]">
-                    {isHindi ? "वैधानिक मान्यता" : "Statutory Standard"}
-                  </span>
-                </div>
-
-                <h4 className="font-serif text-base font-bold text-slate-900 leading-snug">
-                  NCTE Approved & GGSIPU Affiliated
-                </h4>
-
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 font-normal">
-                  {isHindi
-                    ? "हरियाणा शक्ति कॉलेज ऑफ एजुकेशन में सभी शिक्षक एवं प्राध्यापक एनसीटीई एवं जीजीएसआईपीयू मानकों के अनुरूप विधिवत अनुमोदित हैं।"
-                    : "All faculty appointments adhere strictly to qualifications and standards prescribed by NCTE and Guru Gobind Singh Indraprastha University."}
-                </p>
-
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#2E3A8C]">
-                  <span>Code: 147</span>
-                  <span>50 B.Ed. Seats</span>
-                </div>
-              </div>
             </section>
+
+            <div className="rounded-md border border-gray-200/90 bg-white p-5 shadow-xs">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="h-0.5 w-5 bg-[#FBDD23]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#2E3A8C]">
+                  {isHindi ? "वैधानिक मान्यता" : "Statutory Standard"}
+                </span>
+              </div>
+
+              <h4 className="font-serif text-base font-bold text-slate-900 leading-snug">
+                NCTE Approved & GGSIPU Affiliated
+              </h4>
+
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 font-normal">
+                {isHindi
+                  ? "हरियाणा शक्ति कॉलेज ऑफ एजुकेशन में सभी शिक्षक एवं प्राध्यापक एनसीटीई एवं जीजीएसआईपीयू मानकों के अनुरूप विधिवत अनुमोदित हैं।"
+                  : "All faculty appointments adhere strictly to qualifications and standards prescribed by NCTE and Guru Gobind Singh Indraprastha University."}
+              </p>
+
+              <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#2E3A8C]">
+                <span>Code: 147</span>
+                <span>50 B.Ed. Seats</span>
+              </div>
+            </div>
           </div>
         </Container>
       </main>

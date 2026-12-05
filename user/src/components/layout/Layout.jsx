@@ -314,11 +314,7 @@ export function Layout({ children }) {
             type="button"
             aria-expanded={isOpen}
             aria-haspopup="true"
-            onClick={() =>
-              setActiveDropdown((current) =>
-                current === item.label ? null : item.label,
-              )
-            }
+            onClick={() => setActiveDropdown(item.label)}
             className={linkClass}>
             {isHome && <Home size={14} />}
             <span>{label}</span>
@@ -527,7 +523,7 @@ export function Layout({ children }) {
             '"Manrope", "Noto Sans Devanagari", sans-serif',
         }}>
         {/* Desktop header */}
-        <div className="relative z-50 hidden lg:block">
+        <div className="relative z-50 hidden xl:block">
           {/* Compact contact bar - HFCON Delhi Blue (#363991) */}
           <div className="border-b border-[#FBDD23]/70 bg-[#363991] text-white">
             <div className="mx-auto flex min-h-10 max-w-[1400px] items-center justify-between gap-5 px-6 lg:px-8 text-[11px]">
@@ -666,7 +662,7 @@ export function Layout({ children }) {
         {/* Desktop navigation remains sticky while scrolling */}
         <nav
           aria-label="Main navigation"
-          className={`hsce-floral-nav sticky top-0 z-[60] hidden border-b-2 border-[#FBDD23] shadow-[0_4px_14px_rgba(54,57,145,0.12)] transition-all duration-200 lg:block ${isScrolled ? "py-0" : ""}`}>
+          className={`hsce-floral-nav sticky top-0 z-[60] hidden border-b-2 border-[#FBDD23] shadow-[0_4px_14px_rgba(54,57,145,0.12)] transition-all duration-200 xl:block ${isScrolled ? "py-0" : ""}`}>
           <div
             className={`mx-auto flex max-w-[1400px] items-center justify-between gap-2 px-6 transition-all duration-200 lg:px-8 ${isScrolled ? "min-h-[44px]" : "min-h-[50px]"}`}>
             <div className="flex min-w-0 flex-1 items-center justify-between gap-1">
@@ -676,7 +672,7 @@ export function Layout({ children }) {
         </nav>
 
         {/* Mobile Header — Matching App Reference Header */}
-        <header className="sticky top-0 z-40 border-t-2 border-[#363991] border-b border-[#E5E7EB] bg-white shadow-xs lg:hidden">
+        <header className="sticky top-0 z-40 border-t-2 border-[#363991] border-b border-[#E5E7EB] bg-white shadow-xs xl:hidden">
           <div className="flex min-h-[64px] items-center justify-between gap-2.5 px-3.5 py-2">
             {/* College Logo + Name + Affiliation Subtitle */}
             <Link
@@ -732,7 +728,7 @@ export function Layout({ children }) {
         </header>
 
         {/* Floating desktop actions */}
-        <div className="fixed right-0 top-1/2 z-[100] hidden -translate-y-1/2 flex-col gap-1.5 lg:flex">
+        <div className="fixed right-0 top-1/2 z-[100] hidden -translate-y-1/2 flex-col gap-1.5 xl:flex">
           <button
             type="button"
             onClick={openAdmissionModal}

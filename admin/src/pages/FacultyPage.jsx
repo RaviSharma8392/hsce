@@ -50,9 +50,19 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "Pedagogy of Social Studies",
     qualifications: "B.A., M.A. (Political Science), M.Ed., Ph.D. (Education)",
     experience: "13 years",
+    reservationCategory: "No",
+    plusTwoMarks: "58%",
+    graduationMarks: "B.A. 52%",
+    postGraduationMarks: "M.A. (Political Science) 69%",
+    bedMarks: "59%",
+    medMarks: "77%",
+    netPhdUniversity: "Ph.D. (Education), Sunrise University",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "hsce.kanjhawala@gmail.com",
-    image: "/assets/people/principal-savita-rathee.png",
-    imageUrl: "/assets/people/principal-savita-rathee.png",
+    image: "",
+    imageUrl: "",
     isPublished: true,
   },
   {
@@ -65,6 +75,16 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "Foundational Subjects of B.Ed.; Teaching of Social Studies",
     qualifications: "M.A. (Psychology), M.A. (Economics), M.Ed., NET, Ph.D. (Education)",
     experience: "11 years",
+    reservationCategory: "No",
+    plusTwoMarks: "65.4%",
+    graduationMarks: "57.5%",
+    postGraduationMarks: "M.A. (Psychology) 71.2%; M.A. (Economics)",
+    bedMarks: "67.4%",
+    medMarks: "60.2%",
+    netPhdUniversity: "NET (Education); Ph.D. (Education), BPSMV University, Khanpur",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "",
     imageUrl: "",
     isPublished: true,
@@ -79,6 +99,16 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "Commerce, Economics",
     qualifications: "M.Ed., NET (Education), Ph.D. (Education)",
     experience: "17 years",
+    reservationCategory: "No",
+    plusTwoMarks: "51.8%",
+    graduationMarks: "54.84%",
+    postGraduationMarks: "63.55%",
+    bedMarks: "65.10%",
+    medMarks: "60.38%",
+    netPhdUniversity: "NET (Education); Ph.D. (Education)",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "",
     imageUrl: "",
     isPublished: true,
@@ -93,6 +123,16 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "English, Social Science",
     qualifications: "M.Ed., B.Ed., NET (Education), Ph.D. (Education) Pursuing",
     experience: "More than 9 years",
+    reservationCategory: "No",
+    plusTwoMarks: "66%",
+    graduationMarks: "49%",
+    postGraduationMarks: "57.7%",
+    bedMarks: "71.9%",
+    medMarks: "72%",
+    netPhdUniversity: "NET (Education); Ph.D. (Education) pursuing",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "",
     imageUrl: "",
     isPublished: true,
@@ -107,6 +147,16 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "Sociology",
     qualifications: "M.Ed., UGC NET, Ph.D.",
     experience: "7 years",
+    reservationCategory: "No",
+    plusTwoMarks: "76.6%",
+    graduationMarks: "56%",
+    postGraduationMarks: "62%",
+    bedMarks: "79.9%",
+    medMarks: "",
+    netPhdUniversity: "UGC NET; Ph.D., GD Goenka University, Gurugram, Haryana",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "",
     imageUrl: "",
     isPublished: true,
@@ -121,6 +171,16 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "Pedagogy of Science",
     qualifications: "M.Ed., B.Ed., UGC NET Qualified (Education)",
     experience: "5 years",
+    reservationCategory: "No",
+    plusTwoMarks: "75.4%",
+    graduationMarks: "70.57%",
+    postGraduationMarks: "69.71%",
+    bedMarks: "80%",
+    medMarks: "75.02%",
+    netPhdUniversity: "UGC NET Qualified (Education)",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "",
     imageUrl: "",
     isPublished: true,
@@ -135,23 +195,59 @@ const OFFICIAL_HSCE_SEED_TEMPLATES = [
     subject: "Philosophy",
     qualifications: "B.El.Ed., M.A. (Political Science) Pursuing, NET (Education)",
     experience: "1 year",
+    reservationCategory: "No",
+    plusTwoMarks: "84%",
+    graduationMarks: "B.El.Ed. 79%",
+    postGraduationMarks: "M.A. (Political Science) pursuing",
+    bedMarks: "—",
+    medMarks: "74%",
+    netPhdUniversity: "NET (Education)",
+    fatherOrHusbandName: "",
+    dateOfBirth: "",
+    currentAssignmentDate: "",
     email: "",
     imageUrl: "",
     isPublished: true,
   },
 ];
 
-/* SIMPLIFIED INITIAL FORM - ONLY THE EXACT FIELDS SHOWN IN TABLES */
+/* Faculty particulars used by the public disclosure table. */
 const INITIAL_FORM = {
+  serialNo: "",
   name: "",
   staffType: "Teaching Staff", // "Teaching Staff" or "Non-Teaching Staff"
   designation: "",
   subject: "",
   qualifications: "",
+  experience: "",
+  reservationCategory: "",
+  plusTwoMarks: "",
+  graduationMarks: "",
+  postGraduationMarks: "",
+  bedMarks: "",
+  medMarks: "",
+  netPhdUniversity: "",
+  fatherOrHusbandName: "",
+  dateOfBirth: "",
+  currentAssignmentDate: "",
   email: "",
   imageUrl: "",
   isPublished: true,
 };
+
+const FACULTY_PARTICULAR_FIELDS = [
+  { key: "fatherOrHusbandName", label: "Father / Husband Name" },
+  { key: "dateOfBirth", label: "Date of Birth" },
+  { key: "reservationCategory", label: "Reservation Category" },
+  { key: "plusTwoMarks", label: "Plus 2 Marks" },
+  { key: "graduationMarks", label: "Graduation Marks" },
+  { key: "postGraduationMarks", label: "Post-Graduation Marks", multiline: true },
+  { key: "bedMarks", label: "B.Ed. Marks" },
+  { key: "medMarks", label: "M.Ed. Marks" },
+  { key: "netPhdUniversity", label: "NET / Ph.D. / University", multiline: true },
+  { key: "experience", label: "Teaching Experience" },
+  { key: "currentAssignmentDate", label: "Current Assignment Joining Date" },
+];
 
 const ITEMS_PER_PAGE = 5;
 
@@ -343,11 +439,23 @@ export default function FacultyPage({ role = "staff" }) {
       (member.department || "").toLowerCase().includes("administration");
 
     setFormData({
+      serialNo: member.serialNo == null ? "" : String(member.serialNo),
       name: member.name || "",
       staffType: isNon ? "Non-Teaching Staff" : "Teaching Staff",
       designation: member.designation || member.post || "",
       subject: member.subject || "",
       qualifications: member.qualifications || member.qualification || "",
+      experience: member.experience || "",
+      reservationCategory: member.reservationCategory || "",
+      plusTwoMarks: member.plusTwoMarks || "",
+      graduationMarks: member.graduationMarks || "",
+      postGraduationMarks: member.postGraduationMarks || "",
+      bedMarks: member.bedMarks || "",
+      medMarks: member.medMarks || "",
+      netPhdUniversity: member.netPhdUniversity || "",
+      fatherOrHusbandName: member.fatherOrHusbandName || "",
+      dateOfBirth: member.dateOfBirth || "",
+      currentAssignmentDate: member.currentAssignmentDate || "",
       email: member.email || "",
       imageUrl: member.imageUrl || member.image || "",
       isPublished: member.isPublished !== false,
@@ -406,10 +514,21 @@ export default function FacultyPage({ role = "staff" }) {
               qualifications: template.qualifications || "",
               qualification: template.qualifications || "",
               experience: template.experience || "",
+              reservationCategory: template.reservationCategory || "",
+              plusTwoMarks: template.plusTwoMarks || "",
+              graduationMarks: template.graduationMarks || "",
+              postGraduationMarks: template.postGraduationMarks || "",
+              bedMarks: template.bedMarks || "",
+              medMarks: template.medMarks || "",
+              netPhdUniversity: template.netPhdUniversity || "",
+              fatherOrHusbandName: template.fatherOrHusbandName || "",
+              dateOfBirth: template.dateOfBirth || "",
+              currentAssignmentDate: template.currentAssignmentDate || "",
               occupation: template.occupation || "",
               email: template.email || "",
-              imageUrl: template.imageUrl || "",
-              image: template.imageUrl || "",
+              ...(template.imageUrl
+                ? { imageUrl: template.imageUrl, image: template.imageUrl }
+                : {}),
               isPublished: true,
               status: "published",
               updatedAt: serverTimestamp(),
@@ -523,11 +642,14 @@ export default function FacultyPage({ role = "staff" }) {
       const docId = editingMember
         ? editingMember.id
         : `fac_${Date.now()}`;
+      const enteredSerial = Number(formData.serialNo);
 
       // Simplified clean payload - ONLY the fields shown in tables
       const updatedRecord = {
         id: docId,
-        serialNo: editingMember?.serialNo || null,
+        serialNo: formData.serialNo.trim() && Number.isFinite(enteredSerial)
+          ? enteredSerial
+          : editingMember?.serialNo || null,
         name: formData.name.trim(),
         staffType: formData.staffType,
         designation: formData.designation.trim(),
@@ -535,6 +657,17 @@ export default function FacultyPage({ role = "staff" }) {
         subject: formData.subject.trim(),
         qualifications: formData.qualifications.trim(),
         qualification: formData.qualifications.trim(),
+        experience: formData.experience.trim(),
+        reservationCategory: formData.reservationCategory.trim(),
+        plusTwoMarks: formData.plusTwoMarks.trim(),
+        graduationMarks: formData.graduationMarks.trim(),
+        postGraduationMarks: formData.postGraduationMarks.trim(),
+        bedMarks: formData.bedMarks.trim(),
+        medMarks: formData.medMarks.trim(),
+        netPhdUniversity: formData.netPhdUniversity.trim(),
+        fatherOrHusbandName: formData.fatherOrHusbandName.trim(),
+        dateOfBirth: formData.dateOfBirth.trim(),
+        currentAssignmentDate: formData.currentAssignmentDate.trim(),
         email: formData.email.trim(),
         imageUrl: finalImageUrl || "",
         image: finalImageUrl || "",
@@ -1561,6 +1694,23 @@ export default function FacultyPage({ role = "staff" }) {
               {/* 2. Full Name */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Serial Number
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  value={formData.serialNo}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, serialNo: e.target.value }))
+                  }
+                  placeholder="e.g. 1"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg outline-none focus:border-[#363991] focus:ring-1 focus:ring-[#363991]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
                   Full Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -1629,6 +1779,53 @@ export default function FacultyPage({ role = "staff" }) {
                   className="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg outline-none focus:border-[#363991] focus:ring-1 focus:ring-[#363991]"
                 />
               </div>
+
+              {formData.staffType === "Teaching Staff" && (
+                <section className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-4">
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                      Staff Particulars
+                    </h4>
+                    <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                      Additional details are saved with the staff profile. Aadhaar numbers are not collected or published.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {FACULTY_PARTICULAR_FIELDS.map((field) => (
+                      <label key={field.key} className="block">
+                        <span className="mb-1 block text-xs font-semibold text-slate-700">
+                          {field.label}
+                        </span>
+                        {field.multiline ? (
+                          <textarea
+                            rows={2}
+                            value={formData[field.key]}
+                            onChange={(e) =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                [field.key]: e.target.value,
+                              }))
+                            }
+                            className="w-full resize-y rounded-lg border border-slate-300 px-3.5 py-2 text-xs outline-none focus:border-[#363991] focus:ring-1 focus:ring-[#363991] sm:text-sm"
+                          />
+                        ) : (
+                          <input
+                            type="text"
+                            value={formData[field.key]}
+                            onChange={(e) =>
+                              setFormData((prev) => ({
+                                ...prev,
+                                [field.key]: e.target.value,
+                              }))
+                            }
+                            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs outline-none focus:border-[#363991] focus:ring-1 focus:ring-[#363991] sm:text-sm"
+                          />
+                        )}
+                      </label>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* 6. Official Email */}
               <div>
