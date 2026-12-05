@@ -297,10 +297,21 @@ export default function MandatoryDisclosurePage() {
       return "/documents/mandatory-disclosure/9-co-curricular-activities/guest-lecture-report-2026-04-08.docx";
     }
     if (
+      normalized === "7. status of library"
+    ) {
+      return "/documents/mandatory-disclosure/7-status-of-library/library-pictures.pdf";
+    }
+    if (
       normalized.includes("7(a)") &&
       normalized.includes("status of library")
     ) {
       return "/documents/mandatory-disclosure/7-status-of-library/library-document.pdf";
+    }
+    if (
+      normalized.includes("7(b)") &&
+      normalized.includes("library status")
+    ) {
+      return "/documents/mandatory-disclosure/7-status-of-library/library-status.pdf";
     }
     if (
       normalized.includes("8(a)") &&
