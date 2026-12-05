@@ -26,9 +26,9 @@ const disclosureSections = [
     id: "2",
     title: "2. Status of Teachers Availability",
     children: [
-      "2(a). List of Students (session 2024 - 2026)",
       "2(a). List of Students (session 2025-2027)",
-      "2(b). Faculty List",
+      "2(b). List of Students (session 2026-2028)",
+      "2(c). Faculty List",
     ],
   },
   {
@@ -135,6 +135,18 @@ export default function MandatoryDisclosurePage() {
 
   const getDocumentUrl = (title) => {
     const normalized = String(title || "").toLowerCase();
+    if (
+      normalized.includes("b(a)") &&
+      normalized.includes("details of academic year")
+    ) {
+      return "/documents/mandatory-disclosure/B-details-of-academic-programmes/details-of-academic-year.pdf";
+    }
+    if (
+      (normalized.includes("b(b)") || normalized.includes("2(c)") ) &&
+      normalized.includes("faculty list")
+    ) {
+      return "/documents/mandatory-disclosure/B-details-of-academic-programmes/faculty-list.pdf";
+    }
     if (normalized.includes("hsce college brochure")) {
       return `/documents/mandatory-disclosure/${session}/A-institute-information/hsce-college-brochure.pdf`;
     }
@@ -148,6 +160,42 @@ export default function MandatoryDisclosurePage() {
     }
     if (normalized.includes("noc 2024")) {
       return `/documents/mandatory-disclosure/${session}/1-status-of-accreditation/noc-2024.pdf`;
+    }
+    if (
+      normalized.includes("2(a)") &&
+      normalized.includes("2025-2027")
+    ) {
+      return "/documents/mandatory-disclosure/2-status-of-teachers-availability/list-of-students-2025-2027.pdf";
+    }
+    if (
+      normalized.includes("2(b)") &&
+      normalized.includes("2026-2028")
+    ) {
+      return "/documents/mandatory-disclosure/2-status-of-teachers-availability/list-of-students-2026-2028.pdf";
+    }
+    if (
+      normalized.includes("3(a)") &&
+      normalized.includes("ph.d")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/teachers-with-phd-2026.pdf";
+    }
+    if (
+      normalized.includes("3(e)") &&
+      normalized.includes("course teaching plan")
+    ) {
+      return "/documents/mandatory-disclosure/3-quality-of-teachers-and-training/course-teaching-plan-2025-2027.docx";
+    }
+    if (
+      normalized.includes("4(a)") &&
+      normalized.includes("documentary evidence of awards")
+    ) {
+      return "/documents/mandatory-disclosure/4-institutional-support-for-faculty-development/documentary-evidence-of-awards.pdf";
+    }
+    if (
+      normalized.includes("4(c)") &&
+      normalized.includes("documentary evidence of grant of funds")
+    ) {
+      return "/documents/mandatory-disclosure/4-institutional-support-for-faculty-development/documentary-evidence-of-grant-of-funds.pdf";
     }
     if (normalized.includes("institute information")) {
       return `/documents/mandatory-disclosure/${session}/A-institute-information/hsce-college-brochure.pdf`;

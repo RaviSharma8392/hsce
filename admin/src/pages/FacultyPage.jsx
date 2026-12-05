@@ -42,181 +42,99 @@ import {
 const OFFICIAL_HSCE_SEED_TEMPLATES = [
   {
     id: "fac_savita_rathee",
+    serialNo: 1,
     name: "Dr. Savita Rathee",
     designation: "Principal",
     staffType: "Teaching Staff",
     department: "Education",
-    subject: "Educational Leadership & Teacher Education",
-    qualifications: "M.A., M.Ed., Ph.D. in Education",
+    subject: "Pedagogy of Social Studies",
+    qualifications: "B.A., M.A. (Political Science), M.Ed., Ph.D. (Education)",
+    experience: "13 years",
     email: "hsce.kanjhawala@gmail.com",
     image: "/assets/people/principal-savita-rathee.png",
     imageUrl: "/assets/people/principal-savita-rathee.png",
     isPublished: true,
   },
   {
-    id: "fac_rk_sharma",
-    name: "Dr. R. K. Sharma",
-    designation: "Senior Faculty Coordinator & Professor",
-    staffType: "Teaching Staff",
-    department: "Education",
-    subject: "Pedagogy of Science, Curriculum & Instruction",
-    qualifications: "M.Sc., M.Ed., Ph.D.",
-    email: "rksharma.hsce@gmail.com",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_meenakshi_malik",
-    name: "Mrs. Meenakshi Malik",
-    designation: "Assistant Professor",
-    staffType: "Teaching Staff",
-    department: "Education",
-    subject: "Pedagogy of Social Sciences, Educational Psychology",
-    qualifications: "M.A., M.Ed., NET",
-    email: "meenakshi.hsce@gmail.com",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_suman_sharma",
-    name: "Mrs. Suman Sharma",
+    id: "fac_anju_rani",
+    serialNo: 2,
+    name: "Dr. Anju Rani",
     designation: "Associate Professor",
     staffType: "Teaching Staff",
     department: "Education",
-    subject: "Pedagogy of Language, Educational Philosophy",
-    qualifications: "M.A. (English), M.Ed., NET",
-    email: "sumansharma.hsce@gmail.com",
+    subject: "Foundational Subjects of B.Ed.; Teaching of Social Studies",
+    qualifications: "M.A. (Psychology), M.A. (Economics), M.Ed., NET, Ph.D. (Education)",
+    experience: "11 years",
+    email: "",
     imageUrl: "",
     isPublished: true,
   },
   {
-    id: "fac_kavita_rani",
-    name: "Mrs. Kavita Rani",
+    id: "fac_gargi_bhardwaj",
+    serialNo: 3,
+    name: "Dr. Gargi Bhardwaj",
+    designation: "Associate Professor",
+    staffType: "Teaching Staff",
+    department: "Education",
+    subject: "Commerce, Economics",
+    qualifications: "M.Ed., NET (Education), Ph.D. (Education)",
+    experience: "17 years",
+    email: "",
+    imageUrl: "",
+    isPublished: true,
+  },
+  {
+    id: "fac_suman",
+    serialNo: 4,
+    name: "Ms. Suman",
     designation: "Assistant Professor",
     staffType: "Teaching Staff",
     department: "Education",
-    subject: "Pedagogy of Mathematics, ICT in Education",
-    qualifications: "M.Sc. (Maths), M.Ed., NET",
-    email: "kavitarani.hsce@gmail.com",
+    subject: "English, Social Science",
+    qualifications: "M.Ed., B.Ed., NET (Education), Ph.D. (Education) Pursuing",
+    experience: "More than 9 years",
+    email: "",
     imageUrl: "",
     isPublished: true,
   },
   {
-    id: "fac_sunita_devi",
-    name: "Mrs. Sunita Devi",
+    id: "fac_sangeeta_sahre",
+    serialNo: 5,
+    name: "Dr. Sangeeta Sahare",
     designation: "Assistant Professor",
     staffType: "Teaching Staff",
     department: "Education",
-    subject: "Assessment for Learning, Gender and Society",
-    qualifications: "M.A., M.Ed., NET",
-    email: "sunitadevi.hsce@gmail.com",
+    subject: "Sociology",
+    qualifications: "M.Ed., UGC NET, Ph.D.",
+    experience: "7 years",
+    email: "",
     imageUrl: "",
     isPublished: true,
   },
   {
-    id: "fac_rekha_vats",
-    name: "Mrs. Rekha Vats",
+    id: "fac_namrita",
+    serialNo: 6,
+    name: "Namrita",
     designation: "Assistant Professor",
     staffType: "Teaching Staff",
     department: "Education",
-    subject: "Creating an Inclusive School, Environmental Education",
-    qualifications: "M.A., M.Ed.",
-    email: "rekhavats.hsce@gmail.com",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_anil_kumar",
-    name: "Mr. Anil Kumar",
-    designation: "Administrative Officer",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "Campus Administration & Student Records",
-    qualifications: "M.Com., MBA",
-    email: "admin.hsce@gmail.com",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_virender_singh",
-    name: "Mr. Virender Singh",
-    designation: "Nodal Discipline & Accounts Officer",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "Accounts, Statutory Filings & Discipline",
-    qualifications: "B.Com., SAS",
+    subject: "Pedagogy of Science",
+    qualifications: "M.Ed., B.Ed., UGC NET Qualified (Education)",
+    experience: "5 years",
     email: "",
     imageUrl: "",
     isPublished: true,
   },
   {
-    id: "fac_sunita_sharma",
-    name: "Mrs. Sunita Sharma",
-    designation: "Office Executive",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "",
-    qualifications: "",
-    email: "",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_ram_kishan",
-    name: "Mr. Ram Kishan",
-    designation: "Head Librarian & Resource In-charge",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "",
-    qualifications: "",
-    email: "",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_mukesh_kumar",
-    name: "Mr. Mukesh Kumar",
-    designation: "ICT Lab Technician",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "",
-    qualifications: "",
-    email: "",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_sandeep_dabas",
-    name: "Mr. Sandeep Dabas",
-    designation: "Facility & Maintenance Supervisor",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "",
-    qualifications: "",
-    email: "",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_surender_singh",
-    name: "Mr. Surender Singh",
-    designation: "Campus Security Officer",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "",
-    qualifications: "",
-    email: "",
-    imageUrl: "",
-    isPublished: true,
-  },
-  {
-    id: "fac_dharamvir",
-    name: "Mr. Dharamvir",
-    designation: "Office Attendant",
-    staffType: "Non-Teaching Staff",
-    department: "Administration",
-    subject: "",
-    qualifications: "",
+    id: "fac_simran_kalra",
+    serialNo: 7,
+    name: "Ms. Simran Kalra",
+    designation: "Assistant Professor",
+    staffType: "Teaching Staff",
+    department: "Education",
+    subject: "Philosophy",
+    qualifications: "B.El.Ed., M.A. (Political Science) Pursuing, NET (Education)",
+    experience: "1 year",
     email: "",
     imageUrl: "",
     isPublished: true,
@@ -304,7 +222,11 @@ export default function FacultyPage({ role = "staff" }) {
         const remote = snapshot.docs.map((docSnap) => ({
           id: docSnap.id,
           ...docSnap.data(),
-        }));
+        })).sort((first, second) => {
+          const firstSerial = Number(first.serialNo) || Number.MAX_SAFE_INTEGER;
+          const secondSerial = Number(second.serialNo) || Number.MAX_SAFE_INTEGER;
+          return firstSerial - secondSerial;
+        });
         setFirestoreFaculty(remote);
         setLoading(false);
       },
@@ -440,8 +362,8 @@ export default function FacultyPage({ role = "staff" }) {
   const handleSeedDatabase = async () => {
     if (
       !(await adminConfirm(
-        "Import the official 15 HSCE Faculty & Staff profiles into Firestore? Each profile will become a real dynamic database record you can edit and delete.",
-        "Import faculty profiles",
+        "Replace the previous seeded faculty profiles with the 7 official teaching faculty profiles from the staff particulars PDF in Firestore?",
+        "Replace faculty profiles",
       ))
     ) {
       return;
@@ -450,12 +372,32 @@ export default function FacultyPage({ role = "staff" }) {
     setSeeding(true);
     try {
       if (firebaseReady) {
+        const legacySeedIds = [
+          "fac_rk_sharma",
+          "fac_meenakshi_malik",
+          "fac_suman_sharma",
+          "fac_kavita_rani",
+          "fac_sunita_devi",
+          "fac_rekha_vats",
+          "fac_anil_kumar",
+          "fac_virender_singh",
+          "fac_sunita_sharma",
+          "fac_ram_kishan",
+          "fac_mukesh_kumar",
+          "fac_sandeep_dabas",
+          "fac_surender_singh",
+          "fac_dharamvir",
+        ];
+        for (const legacyId of legacySeedIds) {
+          await deleteDoc(doc(db, "faculty", legacyId));
+        }
         for (const template of OFFICIAL_HSCE_SEED_TEMPLATES) {
           const docId = template.id;
           await setDoc(
             doc(db, "faculty", docId),
             {
               id: docId,
+              serialNo: template.serialNo,
               name: template.name,
               staffType: template.staffType,
               designation: template.designation,
@@ -463,6 +405,8 @@ export default function FacultyPage({ role = "staff" }) {
               subject: template.subject || "",
               qualifications: template.qualifications || "",
               qualification: template.qualifications || "",
+              experience: template.experience || "",
+              occupation: template.occupation || "",
               email: template.email || "",
               imageUrl: template.imageUrl || "",
               image: template.imageUrl || "",
@@ -473,7 +417,7 @@ export default function FacultyPage({ role = "staff" }) {
             { merge: true }
           );
         }
-        showToast("Successfully imported 15 official dynamic records into Firestore.");
+        showToast("Successfully imported 7 official faculty records into Firestore.");
       }
     } catch (err) {
       console.error("Seeding error:", err);
@@ -583,6 +527,7 @@ export default function FacultyPage({ role = "staff" }) {
       // Simplified clean payload - ONLY the fields shown in tables
       const updatedRecord = {
         id: docId,
+        serialNo: editingMember?.serialNo || null,
         name: formData.name.trim(),
         staffType: formData.staffType,
         designation: formData.designation.trim(),
@@ -863,7 +808,7 @@ export default function FacultyPage({ role = "staff" }) {
             No dynamic faculty records in database yet
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 max-w-md mt-1 mb-5">
-            This admin panel shows 100% dynamic Firestore records. You can create a new staff profile or import the 15 official college faculty profiles directly into Firestore.
+            This admin panel shows 100% dynamic Firestore records. You can create a new staff profile or import the 7 official teaching faculty profiles from the staff particulars PDF directly into Firestore.
           </p>
           <div className="flex items-center gap-3">
             <button
@@ -873,7 +818,7 @@ export default function FacultyPage({ role = "staff" }) {
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#363991] hover:bg-[#2A3178] px-4 py-2 text-xs font-bold text-white shadow-xs transition cursor-pointer"
             >
               <Database size={15} />
-              <span>{seeding ? "Importing to Firestore..." : "Import Official College Faculty (15 Profiles)"}</span>
+              <span>{seeding ? "Importing to Firestore..." : "Import Official Teaching Faculty (7 Profiles)"}</span>
             </button>
             <button
               type="button"

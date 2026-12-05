@@ -134,6 +134,17 @@ function compareCreatedAt(first, second) {
   return getTime(first.createdAt) - getTime(second.createdAt);
 }
 
+function compareFacultyOrder(first, second) {
+  const firstSerial = Number(first.serialNo);
+  const secondSerial = Number(second.serialNo);
+  if (Number.isFinite(firstSerial) && Number.isFinite(secondSerial)) {
+    return firstSerial - secondSerial;
+  }
+  if (Number.isFinite(firstSerial)) return -1;
+  if (Number.isFinite(secondSerial)) return 1;
+  return compareCreatedAt(first, second);
+}
+
 /* ============================================================== */
 
 /* ============================================================== */
@@ -684,7 +695,7 @@ export default function FacultyPage() {
       (snapshot) => {
         const records = snapshot.docs
           .map((record) => ({ id: record.id, ...record.data() }))
-          .sort(compareCreatedAt);
+          .sort(compareFacultyOrder);
         setFaculty(records);
         setLoadError(false);
         setLoading(false);
