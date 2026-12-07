@@ -653,7 +653,7 @@ export default function MandatoryDisclosurePage() {
             </button>
           </header>
           <iframe
-            src={pdfViewer.url}
+            src={`${pdfViewer.url}?viewer=v2`}
             title={pdfViewer.title}
             className="min-h-0 flex-1 border-0"
           />
