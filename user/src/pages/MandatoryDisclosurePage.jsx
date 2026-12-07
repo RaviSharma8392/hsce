@@ -86,7 +86,8 @@ const disclosureSections = [
       "9(a). CCA Evidence",
       "9(b). Seminar on Glimpses on multiple childhood",
       "9(c). Faculty Development Programme 10-14 Nov 2025",
-      "9(d). Workshop",
+      "9(d). Workshop (22-08-2026)",
+      "9(d). Workshop (22-08-2026) - Photos",
       "9(e). Value Added Courses",
       "9(f). Reports of Guest Lecture (09-10-25)",
       "9(f). Reports of Guest Lecture (09-10-25) - Extension",
@@ -129,7 +130,10 @@ const disclosureSections = [
   {
     id: "14",
     title: "14. Feedback from Faculty and Students",
-    children: ["14(a,b). Feedback Analysis"],
+    children: [
+      "14(a). Feedback Analysis",
+      "14(b). Feedback Analysis",
+    ],
   },
 ];
 
@@ -252,6 +256,21 @@ export default function MandatoryDisclosurePage() {
       return "/documents/mandatory-disclosure/4-institutional-support-for-faculty-development/documentary-evidence-of-grant-of-funds.pdf";
     }
     if (
+      normalized.includes("9(d)") &&
+      normalized.includes("workshop") &&
+      normalized.includes("22-08-2026") &&
+      normalized.includes("photos")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/workshop-photos-2026-08-22.pdf";
+    }
+    if (
+      normalized.includes("9(d)") &&
+      normalized.includes("workshop") &&
+      normalized.includes("22-08-2026")
+    ) {
+      return "/documents/mandatory-disclosure/9-co-curricular-activities/workshop-2026-08-22.docx";
+    }
+    if (
       normalized.includes("9(f)") &&
       normalized.includes("reports of guest lecture") &&
       normalized.includes("12-03-26") &&
@@ -330,6 +349,18 @@ export default function MandatoryDisclosurePage() {
       normalized.includes("sports facilities")
     ) {
       return "/documents/mandatory-disclosure/11-students-personality-development-activities/sports-facilities.pdf";
+    }
+    if (
+      normalized.includes("14(a)") &&
+      normalized.includes("feedback analysis")
+    ) {
+      return "/documents/mandatory-disclosure/14-feedback-from-faculty-and-students/feedback-analysis-14a.pdf";
+    }
+    if (
+      normalized.includes("14(b)") &&
+      normalized.includes("feedback analysis")
+    ) {
+      return "/documents/mandatory-disclosure/14-feedback-from-faculty-and-students/feedback-analysis-14b.pdf";
     }
     if (normalized.includes("institute information")) {
       return `/documents/mandatory-disclosure/${session}/A-institute-information/hsce-college-brochure.pdf`;
