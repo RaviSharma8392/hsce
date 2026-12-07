@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, CalendarDays, X } from "lucide-react";
 import { CollegiatePageLayout } from "../components/common/CollegiatePageLayout";
 import { getGovernanceSidebarConfig } from "../data/navigationConfig";
 import { useLanguage } from "../context/LanguageContext";
@@ -57,7 +57,25 @@ const disclosureSections = [
       "4(d). Individual computing facilities with internet",
     ],
   },
-  { id: "5", title: "5. SGRC Report" },
+  {
+    id: "5",
+    title: "5. SGRC Report",
+    documents: [
+      { title: "5(a). SGRC Committee Members", file: "5 point.pdf" },
+      {
+        title: "5(b). Grievance Notices and In-charges",
+        file: "5 (a & b).pdf",
+      },
+      {
+        title: "5(c). Feedback Form Response Charts",
+        file: "5(f) (1).pdf",
+      },
+      {
+        title: "5(d). Feedback Form Submission Evidence",
+        file: "5 (f) (2).pdf",
+      },
+    ],
+  },
   {
     id: "6",
     title: "6. Institutional Support for University Examinations",
@@ -138,17 +156,57 @@ const disclosureSections = [
 ];
 
 const sessions = ["2025-2026", "2024-2025"];
+const grievanceDocumentUrls = {
+  "5 point.pdf": "/documents/mandatory-disclosure/5-sgrc-report/5-point.pdf",
+  "5 (a & b).pdf": "/documents/mandatory-disclosure/5-sgrc-report/5-a-b.pdf",
+  "5(f) (1).pdf": "/documents/mandatory-disclosure/5-sgrc-report/5-f-1.pdf",
+  "5 (f) (2).pdf": "/documents/mandatory-disclosure/5-sgrc-report/5-f-2.pdf",
+};
 
 export default function MandatoryDisclosurePage() {
   const { isHindi } = useLanguage();
   const sidebarConfig = getGovernanceSidebarConfig(isHindi);
 
   const [selectedSession, setSelectedSession] = useState(sessions[0]);
+  const [pdfViewer, setPdfViewer] = useState(null);
   const session = selectedSession;
   const activeSections = disclosureSections;
 
+  useEffect(() => {
+    if (!pdfViewer) {
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setPdfViewer(null);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [pdfViewer]);
+
+  const handleDocumentClick = (event, title, url) => {
+    if (!url.toLowerCase().endsWith(".pdf")) {
+      return;
+    }
+
+    event.preventDefault();
+    setPdfViewer({ title, url });
+  };
+
   const getDocumentUrl = (title) => {
     const normalized = String(title || "").toLowerCase();
+    if (grievanceDocumentUrls[normalized]) {
+      return grievanceDocumentUrls[normalized];
+    }
     if (
       normalized.includes("b(a)") &&
       normalized.includes("details of academic year")
@@ -369,7 +427,11 @@ export default function MandatoryDisclosurePage() {
   };
 
   const totalTitles = activeSections.reduce(
-    (count, section) => count + 1 + (section.children?.length || 0),
+    (count, section) =>
+      count +
+      1 +
+      (section.children?.length || 0) +
+      (section.documents?.length || 0),
     0,
   );
 
@@ -387,6 +449,7 @@ export default function MandatoryDisclosurePage() {
   };
 
   return (
+    <>
     <CollegiatePageLayout
       bannerTitle={isHindi ? "अनिवार्य प्रकटीकरण" : "Mandatory Disclosure"}
       bannerSubtitle={
@@ -457,15 +520,23 @@ export default function MandatoryDisclosurePage() {
             </header>
 
             <div className="divide-y divide-gray-200">
-              {activeSections.map((category) => (
+              {activeSections.map((category) => {
+                const categoryUrl = getDocumentUrl(category.title);
+                const categoryIsPdf =
+                  categoryUrl?.toLowerCase().endsWith(".pdf") ?? false;
+                return (
                 <section key={category.id} className="px-5 py-4 sm:px-6">
                   <div className="mb-2 flex items-center gap-2">
                     <span className="h-5 w-1 rounded-full bg-[#D59A24]" />
-                    {getDocumentUrl(category.title) ? (
+                    {categoryUrl ? (
                       <a
-                        href={getDocumentUrl(category.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={categoryUrl}
+                        target={categoryIsPdf ? undefined : "_blank"}
+                        rel={categoryIsPdf ? undefined : "noopener noreferrer"}
+                        onClick={(event) =>
+                          handleDocumentClick(event, category.title, categoryUrl)
+                        }
+                        aria-haspopup={categoryIsPdf ? "dialog" : undefined}
                         className="group flex min-w-0 items-center gap-1.5 font-serif text-sm font-bold text-slate-900 hover:text-[#2E3A8C]">
                         <span>{category.title}</span>
                         <ArrowUpRight
@@ -483,6 +554,8 @@ export default function MandatoryDisclosurePage() {
                     <ul className="ml-2 space-y-1 border-l border-slate-200 pl-4 sm:ml-3 sm:pl-5">
                       {category.children.map((title) => {
                         const url = getDocumentUrl(title);
+                        const isPdf =
+                          url?.toLowerCase().endsWith(".pdf") ?? false;
                         return (
                           <li
                             key={title}
@@ -490,8 +563,12 @@ export default function MandatoryDisclosurePage() {
                             {url ? (
                               <a
                                 href={url}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                target={isPdf ? undefined : "_blank"}
+                                rel={isPdf ? undefined : "noopener noreferrer"}
+                                onClick={(event) =>
+                                  handleDocumentClick(event, title, url)
+                                }
+                                aria-haspopup={isPdf ? "dialog" : undefined}
                                 className="group flex items-start gap-1.5 text-slate-700 hover:text-[#2E3A8C] hover:underline">
                                 <span>{title}</span>
                                 <ArrowUpRight
@@ -507,12 +584,82 @@ export default function MandatoryDisclosurePage() {
                       })}
                     </ul>
                   )}
+                  {category.documents?.length > 0 && (
+                    <div
+                      className="ml-2 mt-3 border-l border-slate-200 pl-4 sm:ml-3 sm:pl-5">
+                      <ul className="space-y-1">
+                        {category.documents.map(({ title, file }) => {
+                          const url = getDocumentUrl(file);
+                          const isPdf =
+                            url?.toLowerCase().endsWith(".pdf") ?? false;
+                          return (
+                            <li
+                              key={file}
+                              className="break-words rounded px-2 py-1.5 text-sm leading-relaxed">
+                              <a
+                                href={url}
+                                target={isPdf ? undefined : "_blank"}
+                                rel={isPdf ? undefined : "noopener noreferrer"}
+                                onClick={(event) =>
+                                  handleDocumentClick(event, title, url)
+                                }
+                                aria-haspopup={isPdf ? "dialog" : undefined}
+                                className="group flex items-start gap-1.5 text-slate-700 hover:text-[#2E3A8C] hover:underline">
+                                <span>{title}</span>
+                                <ArrowUpRight
+                                  size={13}
+                                  className="mt-0.5 shrink-0 text-slate-400 group-hover:text-[#2E3A8C]"
+                                />
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
                 </section>
-              ))}
+                );
+              })}
             </div>
           </section>
         </div>
       </div>
     </CollegiatePageLayout>
+    {pdfViewer && (
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-2 sm:p-6"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) {
+            setPdfViewer(null);
+          }
+        }}>
+        <section
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pdf-viewer-title"
+          className="flex h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
+          <header className="flex min-h-14 items-center justify-between gap-4 border-b border-slate-200 px-4">
+            <h2
+              id="pdf-viewer-title"
+              className="truncate text-sm font-bold text-slate-900 sm:text-base">
+              {pdfViewer.title}
+            </h2>
+            <button
+              type="button"
+              onClick={() => setPdfViewer(null)}
+              aria-label="Close PDF viewer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+              <X size={20} />
+            </button>
+          </header>
+          <iframe
+            src={pdfViewer.url}
+            title={pdfViewer.title}
+            className="min-h-0 flex-1 border-0"
+          />
+        </section>
+      </div>
+    )}
+    </>
   );
 }
